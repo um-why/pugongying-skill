@@ -1,4 +1,4 @@
-﻿# FAQ
+# FAQ
 
 **TOKEN / 费用**：真拉取需 `GUAIKEI_API_TOKEN`（未配置会 `AUTH_REQUIRED`）。`--dry-run` / `--doctor` / `--version` **免 Key**。到 https://www.guaikei.com 开通；本技能免费，数据按官网**按量或包月**计费。内容广场：包月单次最多 **10** 条，按量单次最多 **1000** 条。AI Agent 不代收GUAIKEI费用。
 

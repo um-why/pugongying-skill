@@ -1,10 +1,53 @@
-﻿---
+---
 name: pugongying-content-square
+display_name: 小红薯书蒲公英广场
+display_name_en: PuGongYing Content Square
 description: "小红书蒲公英内容广场只读技能：按 8 大榜单拉取热门商业笔记快照，支持行业、场域、内容类型、题材、报价与粉丝区间筛选，服务种草选题、达人投放、爆款/对标笔记与投放灵感。触发词：蒲公英、内容广场、产品种草、客资收集、种草直达、电商热门、商业笔记、爆款选题、pugongying、pgy。不是小红书全站关键词搜索，不登录不发布不编造数据。需在 www.guaikei.com 开通 GUAIKEI_API_TOKEN（第三方付费服务，按量 / 包月，包月单次最多 10 条）。抖音、快手不要用本技能。"
+description_zh: "只读拉取小红书蒲公英内容广场 8 榜商业笔记快照，服务种草选题、达人投放与对标灵感；需 GUAIKEI_API_TOKEN，可用 --dry-run 免 Key 先验参。"
+description_en: "Read-only Pugongying Content Square (8 boards): commercial-note snapshots for seeding ideas, influencer placement and competitor notes. Needs GUAIKEI_API_TOKEN; --dry-run works without a key."
+examples_zh:
+  - "产品种草里美妆个护最近什么笔记在跑？"
+  - "小红书热门美食类目只要视频，拉一页样例"
+  - "客资收集家居家装发现页，看近 7 日按阅读率"
+examples_en:
+  - "What notes are running in product-seeding for beauty & personal care?"
+  - "Hot board food category, video only—pull a page of samples"
+  - "Lead-gen home & décor on Discover, last 7 days sorted by read rate"
 summary: 蒲公英内容广场 8 榜只读拉取，输出结构化 JSON 商业笔记快照
 license: MIT
 version: 1.0.0
-metadata: {"openclaw":{"primaryEnv":"GUAIKEI_API_TOKEN","requires":{"bins":["node"],"env":["GUAIKEI_API_TOKEN"]},"envVars":[{"name":"GUAIKEI_API_TOKEN","required":true,"description":"在 www.guaikei.com 开通的 API TOKEN，第三方付费服务：按量按条计费 / 包月有单次条数上限（内容广场最多 10 条）"}],"emoji":"🌼","homepage":"https://www.guaikei.com"}}
+author: "GUAIKEI"
+metadata:
+  openclaw:
+    primaryEnv: GUAIKEI_API_TOKEN
+    homepage: https://www.guaikei.com
+    emoji: "🌼"
+    requires:
+      bins:
+        - node
+      env:
+        - GUAIKEI_API_TOKEN
+    envVars:
+      - name: GUAIKEI_API_TOKEN
+        required: true
+        description: >-
+          在 www.guaikei.com 开通的 API TOKEN，第三方付费服务：按量按条计费 / 包月有单次条数上限（内容广场最多 10 条）
+      - name: GUAIKEI_ENABLE_LOG
+        required: false
+        description: 可选。设为 1 时将成功结果 JSON 写入系统临时目录（与 --save 等效），默认不落盘。
+  tags:
+    - "蒲公英"
+    - "内容广场"
+    - "小红书"
+    - "产品种草"
+    - "客资收集"
+    - "种草直达"
+    - "商业笔记"
+    - "爆款选题"
+    - "对标笔记"
+    - "pugongying"
+    - "pgy"
+    - "xiaohongshu"
 examples:
   - '产品种草美妆个护 → node "{baseDir}/scripts/pugongying/content-square-cli.js" --type 2 --industry "美妆个护" --limit 10'
   - '小红书热门美食视频 → node "{baseDir}/scripts/pugongying/content-square-cli.js" --type 1 --category "内容类目#美食" --note-type 2 --limit 10'
